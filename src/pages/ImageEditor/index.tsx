@@ -34,6 +34,7 @@ const ImageEditor: React.FC = () => {
   const [userImageSize, setUserImageSize] = useState<{ width: number; height: number }>({ width: 375, height: 500 })
   const [previewImage, setPreviewImage] = useState<string>('')
   const [showPreview, setShowPreview] = useState<boolean>(false)
+  const [generating, setGenerating] = useState<boolean>(false)
   
   const editAreaRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -342,23 +343,22 @@ const ImageEditor: React.FC = () => {
       return
     }
 
-    const hide = message.loading('图片合成中...', 0)
+    setGenerating(true)
     try {
       const synthesisImagePath = await generateSynthesisImage()
       setPreviewImage(synthesisImagePath)
       setShowPreview(true)
-      hide()
     } catch (err) {
       console.error('生成预览失败:', err)
-      hide()
       message.error('生成预览失败')
+    } finally {
+      setGenerating(false)
     }
   }
 
   const handleConfirmSubmit = async () => {
     if (!previewImage) return
 
-    const hide = message.loading('提交中...', 0)
     try {
       setSubmitting(true)
       setShowPreview(false)
@@ -380,7 +380,6 @@ const ImageEditor: React.FC = () => {
         }
       )
 
-      hide()
       if (saveRes.data.code === 1) {
         message.success(saveRes.data.desc || '提交成功')
         setSelectedImage('')
@@ -392,7 +391,6 @@ const ImageEditor: React.FC = () => {
       }
     } catch (err) {
       console.error('提交失败:', err)
-      hide()
       message.error('提交失败，请重试')
     } finally {
       setSubmitting(false)
@@ -524,19 +522,21 @@ const ImageEditor: React.FC = () => {
                 </Upload>
               ) : (
                 <>
-                  <Upload
-                    accept="image/*"
-                    showUploadList={false}
-                    beforeUpload={handleFileSelect}
-                  >
-                    <Button icon={<UploadOutlined />} block>
-                      重选图片
+                  <Space style={{ width: '100%' }} size="middle">
+                    <Upload
+                      accept="image/*"
+                      showUploadList={false}
+                      beforeUpload={handleFileSelect}
+                    >
+                      <Button icon={<UploadOutlined />}>
+                        重选图片
+                      </Button>
+                    </Upload>
+                    
+                    <Button icon={<ReloadOutlined />} onClick={resetTransform} style={{ flex: 1 }}>
+                      重置位置和大小
                     </Button>
-                  </Upload>
-                  
-                  <Button icon={<ReloadOutlined />} onClick={resetTransform} block>
-                    重置位置和大小
-                  </Button>
+                  </Space>
                   
                   <Button 
                     type="primary" 
@@ -555,6 +555,20 @@ const ImageEditor: React.FC = () => {
       </div>
 
       <canvas ref={canvasRef} style={{ display: 'none' }} />
+
+      {/* 图片合成中的全屏加载蒙层 */}
+      {generating && (
+        <div className='loading-overlay'>
+          <Spin size="large" tip="图片合成中，请稍候..." />
+        </div>
+      )}
+
+      {/* 提交中的全屏加载蒙层 */}
+      {submitting && (
+        <div className='loading-overlay'>
+          <Spin size="large" tip="提交中，请稍候..." />
+        </div>
+      )}
 
       <Modal
           title="预览合成图"

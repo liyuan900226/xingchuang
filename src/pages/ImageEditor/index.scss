@@ -157,6 +157,27 @@
   .preview-image-container {
     text-align: center;
   }
+
+  .loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+
+    .ant-spin {
+      .ant-spin-text {
+        color: #fff;
+        font-size: 16px;
+        margin-top: 12px;
+      }
+    }
+  }
 }
 
 @media (max-width: 1200px) {
