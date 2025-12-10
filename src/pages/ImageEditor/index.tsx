@@ -312,7 +312,7 @@ const ImageEditor: React.FC = () => {
       }
       
       bgImg.onerror = () => reject(new Error('背景图加载失败'))
-      bgImg.src = bgImageUrl
+      bgImg.src = bgImageUrl + '?timestamp=' + Date.now()
     })
   }
 
