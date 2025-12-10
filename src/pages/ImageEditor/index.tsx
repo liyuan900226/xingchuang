@@ -5,7 +5,7 @@ import { UploadOutlined, ReloadOutlined, CheckOutlined, CloseOutlined } from '@a
 import './index.scss'
 
 const { TextArea } = Input
-const { Title, Text } = Typography
+const { Text } = Typography
 
 const baseUrl = 'http://121.43.27.99:80/xingchuang'
 
