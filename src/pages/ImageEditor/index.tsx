@@ -7,7 +7,7 @@ import './index.scss'
 const { TextArea } = Input
 const { Text } = Typography
 
-const baseUrl = 'http://121.43.27.99:80/xingchuang'
+const baseUrl = 'http://121.43.27.99/xingchuang'
 
 interface ImageTransform {
   x: number
