@@ -574,7 +574,7 @@ const ImageEditor: React.FC = () => {
           title="预览合成图"
           open={showPreview}
           onCancel={() => setShowPreview(false)}
-          width={600}
+          width={800}
           footer={[
             <Button 
               key="back" 
